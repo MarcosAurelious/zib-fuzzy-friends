@@ -1,0 +1,21 @@
+/* Marcos Aurelious Arcade: shared touch rules + full-screen exit button (works with play-lock.js).
+   Load BEFORE the game's own stylesheet so game controls can still set touch-action:none. */
+* { touch-action: manipulation; -webkit-touch-callout: none; } /* no double-tap zoom anywhere; scrolling still works */
+html { -webkit-user-select: none; user-select: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; overscroll-behavior: none; }
+input, textarea { -webkit-user-select: text; user-select: text; }
+
+#play-lock { position: fixed; z-index: 2147483000; top: 20%; left: max(6px, env(safe-area-inset-left, 0px)); width: 40px; height: 40px; margin: 0; padding: 0;
+  border: 1px solid rgba(255,255,255,.55); border-radius: 50%; background: rgba(10,10,20,.6); color: #fff; font: 700 17px/1 system-ui, sans-serif;
+  display: grid; place-items: center; opacity: .6; touch-action: none; -webkit-tap-highlight-color: transparent; }
+#play-lock.right { left: auto; right: max(6px, env(safe-area-inset-right, 0px)); top: 6px; } /* games with their own buttons down the left side */
+#play-lock.right .tip { left: auto; right: 48px; }
+@media (orientation: portrait) { #play-lock.right { top: 44px; } }
+#play-lock.low { top: 32%; }
+#play-lock[hidden] { display: none; }
+#play-lock svg { position: absolute; inset: -5px; width: 48px; height: 48px; transform: rotate(-90deg); pointer-events: none; }
+#play-lock circle { fill: none; stroke: #ffd257; stroke-width: 4; stroke-dasharray: 132; stroke-dashoffset: 132; }
+#play-lock.hold { opacity: 1; }
+#play-lock.hold circle { stroke-dashoffset: 0; transition: stroke-dashoffset .8s linear; }
+#play-lock .tip { position: absolute; left: 52px; top: 5px; padding: 7px 11px; border-radius: 8px; background: rgba(10,10,20,.88); font-size: 14px; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity .25s; }
+#play-lock.tell { opacity: 1; }
+#play-lock.tell .tip { opacity: 1; }
