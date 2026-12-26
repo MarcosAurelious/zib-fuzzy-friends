@@ -392,6 +392,29 @@ body.calm .title-screen.leaving { transform: none; opacity: 0; }
 .cta .label { position: relative; display: inline-block; transition: transform .2s; }
 #fx { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 70; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Movie look, the gentle version: soft planet glow and slow drifting light. Nothing flashes, and Calm mode or a
+   "reduce motion" device setting switches the movement off. */
+#hub.sky::before, #hub.sky::after { content: ""; position: absolute; pointer-events: none; z-index: 0; border-radius: 50%; filter: blur(46px); }
+#hub.sky::before { left: -12%; top: 4%; width: 74%; height: 34%; background: radial-gradient(closest-side, rgba(126, 232, 255, .5), rgba(126, 232, 255, 0)); animation: aurora 26s ease-in-out infinite alternate; }
+#hub.sky::after { right: -14%; top: 34%; width: 78%; height: 36%; background: radial-gradient(closest-side, rgba(255, 226, 138, .5), rgba(255, 226, 138, 0)); animation: aurora 34s ease-in-out infinite alternate-reverse; }
+@keyframes aurora { from { transform: translate(0, 0) scale(1); } to { transform: translate(14%, 10%) scale(1.15); } }
+#hub.sky > * { position: relative; z-index: 1; }
+.orb::before { content: ""; position: absolute; inset: 0; border-radius: 50%; pointer-events: none; background: radial-gradient(circle at 32% 24%, rgba(255,255,255,.6), rgba(255,255,255,0) 34%), radial-gradient(circle at 72% 88%, rgba(255,255,255,.28), rgba(255,255,255,0) 40%); }
+.pbtn .orb { box-shadow: inset -14px -16px 0 rgba(0,0,0,.12), 0 0 0 8px rgba(255,255,255,.2), 0 0 44px 10px rgba(255,255,255,.34), 0 18px 34px rgba(43,36,99,.4); }
+.badge { z-index: 1; }
+body.calm #hub.sky::before, body.calm #hub.sky::after { animation: none; opacity: .4; }
+body.calm .pbtn .orb { box-shadow: inset -14px -16px 0 rgba(0,0,0,.12), 0 0 0 8px rgba(255,255,255,.2), 0 14px 26px rgba(43,36,99,.35); }
+@media (prefers-reduced-motion: reduce) { #hub.sky::before, #hub.sky::after { animation: none; } }
+/* phones held sideways: a compact start screen so nothing overlaps */
+@media (max-height: 519px) and (orientation: landscape) {
+  .t-head { padding-top: 6px; }
+  .t-head .logo { font-size: 38px; margin: 0; }
+  .t-head .t-hint, .t-head .t-voice-label { display: none; }
+  .t-head .langs { margin: 6px 0 8px; } .t-head .langs button { min-height: 38px; font-size: 15px; }
+  .t-head .char-btn { min-height: 46px; font-size: 15px; } .t-head .char-btn canvas { width: 34px; height: 34px; }
+  #tCta { transform-origin: 50% 50%; font-size: 34px; padding-block: 14px; }
+}
 </style>
 </head>
 <body>
@@ -662,7 +685,7 @@ body.calm .title-screen.leaving { transform: none; opacity: 0; }
 
 <canvas id="fx" aria-hidden="true"></canvas>
 
-<script src="game.js"></script>
+<script src="game.js?v=2"></script>
 
 <script src="gamepad.js?v=1" data-game="zib" defer></script>
 <script src="play-lock.js?v=1" defer></script>

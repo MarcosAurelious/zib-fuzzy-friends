@@ -1574,7 +1574,8 @@
     // button placement
     const bw = tBtn.offsetWidth, bh = tBtn.offsetHeight;
     const hb = title.querySelector('.t-head').getBoundingClientRect().bottom - title.getBoundingClientRect().top;
-    const cx = W / 2, cy = clamp(Math.max(H * 0.46, hb + bh * 0.8 + 24), bh + 160, H - bh * 2.2);
+    const cx = W / 2, cy = H < 520 ? Math.min(hb + bh * 0.5 + 16, H - bh * 0.5 - 12)   // phones held sideways: always below the voice buttons
+      : clamp(Math.max(H * 0.46, hb + bh * 0.8 + 24), bh + 160, H - bh * 2.2);
     tBtn.style.left = (cx - bw / 2) + 'px'; tBtn.style.top = (cy - bh / 2) + 'px';
 
     // puppet follows the pointer, or dances under the button
