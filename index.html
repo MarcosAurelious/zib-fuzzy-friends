@@ -4,13 +4,17 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self' blob: data:; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="description" content="A gentle skills game for neurodivergent kids: calming breaths, feelings, focus, routines, turn-taking, kind words and transitions, in 5 languages with character voices.">
 <meta name="theme-color" content="#2c2770">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 4l8 17 19 2-14 13 4 19-17-9-17 9 4-19L5 23l19-2z' fill='%23ffc93c'/%3E%3C/svg%3E">
 <style>html, body { margin: 0; } :root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); } img { max-width: 100%; }</style>
 <title>Zib & the Fuzzy Friends</title>
 <meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="play-lock.css?v=1">
 <link rel="stylesheet" href="fonts.css">
 <style>
 /* Layout: a night-sky "puppet band" where Zib hangs on yarn strings and talks, above one big, predictable play area. Single bright theme; Calm mode softens it. */
@@ -661,5 +665,6 @@ body.calm .title-screen.leaving { transform: none; opacity: 0; }
 <script src="game.js"></script>
 
 <script src="gamepad.js?v=1" data-game="zib" defer></script>
+<script src="play-lock.js?v=1" defer></script>
 </body>
 </html>
